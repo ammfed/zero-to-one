@@ -33,7 +33,7 @@ When a word means two things, or two words mean one thing, settle it and record 
 
 ## 3. Write and check
 
-Write `docs/brief.md` from the template, within the length that the template sets. A stakeholder reads one page, and a longer text gets skimmed and accepted unread.
+Write `docs/brief.md` from the template, within the length that the template sets.
 
 Then check it against what the builder said. Read each line of "Done means" back to the builder, and ask where your text and their meaning do not match. Fix those lines in their words.
 

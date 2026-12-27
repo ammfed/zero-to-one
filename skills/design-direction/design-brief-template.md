@@ -39,7 +39,7 @@ Comes from: `docs/brief.md`
 
 ## Fixed
 
-<What the builder already decided and no variant may change: a logo, brand colors, a language and its reading direction, an existing product it must sit beside. Write "Nothing" when nothing is fixed.>
+<What the builder already decided: a logo, brand colors, a language and its reading direction, an existing product it must sit beside. Write "Nothing" when nothing is fixed.>
 ````
 
 A variant follows the "Fixed" section exactly, because the builder already decided those points. It makes its own choices where the brief leaves room.

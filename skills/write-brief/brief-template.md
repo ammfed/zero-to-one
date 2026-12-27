@@ -1,6 +1,6 @@
 # The brief template
 
-Write this to `docs/brief.md` and replace each `<...>` field. One page of 500 words is the limit.
+Write this to `docs/brief.md` and replace each `<...>` field. One page of 500 words is the limit, because a stakeholder reads one page, and a longer text gets skimmed and accepted unread.
 
 ````markdown
 # Brief: <product name>
