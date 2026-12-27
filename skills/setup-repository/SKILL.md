@@ -9,7 +9,7 @@ metadata:
 
 The result is a GitHub repository where every change reaches the main branch through a checked pull request, every piece of work shows on one board, and every agent reads the same rules. You do the setup with the `gh` command line. The builder answers five questions, and does in the browser the few settings that `gh` cannot do.
 
-A second run adds nothing twice. Each step first reads what exists, so run the skill again after a failure or to bring an older project up to date. Once the rules of the main branch are active, a second run puts its file changes on a branch and through a pull request.
+A second run adds nothing twice, so run the skill again after a failure or to bring an older project up to date. Once the rules of the main branch are active, a second run puts its file changes on a branch and through a pull request.
 
 ## 1. Read, then ask
 

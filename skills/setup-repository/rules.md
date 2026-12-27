@@ -1,6 +1,6 @@
 # Repository settings and the rules of the main branch
 
-`<owner>/<name>` is the repository. Each section says how to run it a second time.
+`<owner>/<name>` is the repository.
 
 ## Merge settings
 
