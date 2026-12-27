@@ -57,7 +57,7 @@ When the `production` environment asks for approval, the deploy run waits. Give 
 ## 6. Check production
 
 - The deploy run of the tag passed, and the production address answers.
-- Run the smoke run of the `verify-<app>` skill on the production address. It changes no data, because production data belongs to its users.
+- Run the smoke run of the `verify-<app>` skill on the production address. The Build phase made it safe for production.
 - `gh release view vX.Y.Z` lists the attached files. When the project has a build record, `gh attestation verify <file> --repo <owner>/<name>` passes.
 
 **If production is broken:** roll back first with the steps in `docs/operations.md`, because users are affected while you look for the cause. Then open an issue with the label `bug`, and tell the builder what happened and what runs now. A first release has no earlier version to return to. Say so to the builder, and fix it through a `bug` ticket and a new release.

@@ -24,7 +24,7 @@ gh project field-list <number> --owner <owner> --format json \
   --jq '.fields[] | select(.name=="Status") | {id, options}'
 ```
 
-Then replace the options. The list you send replaces the old list. The board is new and has no items, so nothing loses its value. Section 5 checks the board's own workflows afterward, because they point at the old options:
+Then replace the options. The list you send replaces the old list, and that clears the status of every item on the board. A new board has no items, so nothing is lost. On a reused board that holds items, ask the builder before you replace the options. Section 5 checks the board's own workflows afterward, because they point at the old options:
 
 ```bash
 gh api graphql -f field="<Status field id>" -f query='
@@ -41,7 +41,7 @@ mutation($field: ID!) {
 }'
 ```
 
-On a second run, when Status already has these five names, skip this step, because replacing the options clears the status of existing items.
+When Status already has these five names, as on a second run, skip this step.
 
 ## 3. The Phase field
 

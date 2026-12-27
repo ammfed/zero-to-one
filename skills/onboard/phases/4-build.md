@@ -12,7 +12,7 @@ Each ticket gets its own session, as the Sessions table of the `onboard` skill s
    1. Claim it and make its branch, as the Work section of `AGENTS.md` says.
    2. The builder types `/implement` followed by the ticket's link (type it). The repository has no code yet, so this session creates the project of the stack that `docs/architecture.md` names, and builds the smallest path through every layer.
    3. Use the `setup-pipeline` skill on the same branch. It adds the checks, requires them, and deploys the main branch to staging when the pull request merges.
-   4. After the merge, name this ticket as the reference slice in `docs/architecture.md`, and write the path of the design tokens into `docs/design.md`. Later tickets follow them.
+   4. Before the merge, on the same branch, name this ticket as the reference slice in `docs/architecture.md`, and write the path of the design tokens into `docs/design.md`. Later tickets follow them, and the rule on new patterns in `AGENTS.md` asks for the record in the same pull request.
 2. The builder types `/create-verification-skill` followed by this request (type it): "Also take the address of a deployed product, so that the same run works on staging and on production. Mark a few main paths as the smoke run, which changes no data and is safe on production." It generates a `verify-<app>` skill that drives the real product and captures evidence. Where that skill names `.cursor/skills/`, use the folder this agent reads project skills from, which is `.claude/skills/` in Claude Code.
 3. For each ticket that nothing blocks:
    1. Claim the ticket and set its status, as the Work section of `AGENTS.md` says. The claim is `gh issue edit <n> --add-assignee @me`.

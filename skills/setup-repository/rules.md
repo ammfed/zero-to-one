@@ -15,7 +15,7 @@ gh api --method PATCH repos/<owner>/<name> \
 
 ## Security settings
 
-Turn on what the plan allows. A refusal here does not stop the setup: go on, and handle it as "When the plan refuses a feature" below says. A second run changes nothing that is already on.
+Turn on what the plan allows. The main file says what to do when GitHub refuses one. A second run changes nothing that is already on.
 
 ```bash
 gh api --method PUT repos/<owner>/<name>/vulnerability-alerts        # alerts for vulnerable dependencies
@@ -27,7 +27,7 @@ JSON
 gh api --method PUT repos/<owner>/<name>/private-vulnerability-reporting
 ```
 
-The first two work in every repository. Secret scanning blocks a push that holds a password or a key. GitHub can refuse it and private vulnerability reporting for a private repository, with the answer "not available" or "Not Found".
+Secret scanning blocks a push that holds a password or a key. GitHub can refuse some of these settings, and the table under "When the plan refuses a feature" lists which.
 
 ## The ruleset for the main branch
 
