@@ -7,7 +7,7 @@ The workflow has eight phases: Set up, Research, Prototype, Plan, Build, Test, S
 ## How the work maps to tasks
 
 - **Start with one task** whose crewmate opens the `onboard` skill in the project. Its report names the phase and the next step.
-- **File one task for each step that needs a clean session.** The Sessions table in `onboard` lists them: each research question, each design variant, each ticket in Build, each review and each verification. A crewmate's session is a clean session, so the table maps directly to tasks.
+- **File one task for each step that needs a clean session.** The Sessions table in `onboard` lists them: each ticket of the map, each design variant, each ticket in Build, each review and each step of Test. A crewmate's session is a clean session, so the table maps directly to tasks.
 - **Keep together what the table keeps together.** The brief and the decision map are one task. The spec and the tickets are one task.
 - **One ticket is one task, one branch and one pull request.** The crewmate claims the ticket on GitHub before it starts, as the Work section of the project's `AGENTS.md` says.
 

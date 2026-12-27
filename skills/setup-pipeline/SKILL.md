@@ -7,7 +7,7 @@ metadata:
 
 # Set up the pipeline
 
-The pipeline is the part of the project that does not forget. It runs every test on every change, so a new slice cannot break an old one unseen. It deploys the same way each time, so a release does not depend on one person's memory.
+The pipeline is the part of the project that does not forget. It checks every change the same way and deploys the same way each time, so a release does not depend on one person's memory.
 
 Build it with the first ticket, the thin deployed version. A pipeline built last meets the whole product at once, and every problem arrives together.
 
@@ -17,7 +17,7 @@ The result: a pull request cannot merge while a check fails, each merge to the m
 
 Read `docs/architecture.md` for the stack and the environments, `docs/adr/` for a hosting decision, and the `## zero-to-one` section of `AGENTS.md` for features that GitHub refused on this plan.
 
-If the hosting is not decided, decide it now with the builder, using [hosting.md](hosting.md). Recommend one option with its cost. Record the choice as an ADR, because it is hard to reverse.
+If the hosting is not decided, decide it now with the builder, using [hosting.md](hosting.md).
 
 ## 2. Checks on every pull request
 
@@ -27,13 +27,13 @@ Open the pull request of the first ticket and watch the run pass: `gh pr checks 
 
 ## 3. Require the check, and prove the gate
 
-Add the job `check` as a required status check to the ruleset `main`, with the commands in [workflows.md](workflows.md). The ruleset also requires a branch to be up to date before it merges. So the tests of each pull request ran against the newest main branch, which is what keeps two builders' slices working together.
+Add the job `check` as a required status check to the ruleset `main`, with the commands in [workflows.md](workflows.md). That file also says what the up-to-date setting in the command is for.
 
 Then prove once that the gate holds, because a gate that was never seen to fail proves nothing. Push a commit with a failing test to the pull request. See the check fail, and see `gh pr view --json mergeStateStatus` answer `BLOCKED`. Then take the commit back with `git revert HEAD` and push. The squash merge leaves neither commit on the main branch.
 
 ## 4. Deploy to staging, and to production after approval
 
-Create the environments and write `.github/workflows/deploy.yml` from [hosting.md](hosting.md). Staging deploys on every merge to the main branch. Production deploys when a version tag is pushed, after the builder approves the run.
+Create the environments and write `.github/workflows/deploy.yml` from [hosting.md](hosting.md).
 
 A deploy needs secrets for most hosts. Ask the builder to set each one with `gh secret set <NAME> --env <environment>` and to paste the value at the prompt. The value then never enters this conversation or the repository.
 
@@ -55,13 +55,13 @@ Add `.github/dependabot.yml` from the same file, so that the actions and the dep
 
 ## When something is refused or fails
 
-- **The plan refuses a feature.** Leave that step out. Record it under `## zero-to-one` in `AGENTS.md`, and in the baseline table of `docs/security.md` with the status "not yet". Tell the builder what would enable it. The section "When the plan refuses a feature" in `rules.md` of the `setup-repository` skill lists what each plan offers.
+- **The plan refuses a feature.** Leave that step out, and tell the builder what would enable it. The section "When the plan refuses a feature" in `rules.md` of the `setup-repository` skill lists what each plan offers and names the place of the record. Set the feature's row in the baseline table of `docs/security.md` to "not yet".
 - **A run fails.** Read the log of that run: `gh run list --limit 1 --json databaseId --jq '.[0].databaseId'` prints its id for `gh run view <id> --log-failed`. Fix the cause, and run again. A step that fails now and then is a defect to fix. A retry hides it.
 
 ## Done when
 
 - `gh pr checks` showed the check passing on the first ticket's pull request, and failing on the test commit.
 - `gh api repos/<owner>/<name>/rulesets/<id>` lists `check` under the required status checks, or `AGENTS.md` records that the project has no ruleset.
-- The newest `deploy.yml` run on the main branch passed for its head commit: `gh run list --workflow deploy.yml --branch main --limit 1 --json headSha,conclusion`.
+- The staging address shows the slice of the first ticket.
 - The production path ran once and passed.
 - `docs/operations.md` names the addresses and how to deploy.

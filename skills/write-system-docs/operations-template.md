@@ -1,6 +1,6 @@
 # The operations template
 
-Write this to `docs/operations.md`. Its reader is a person who did not build the product and must deploy it, check it or bring it back. Write commands in full, and test each one.
+Write this to `docs/operations.md`. Its reader is a person who did not build the product and must deploy it, check it or bring it back, so write each command in full.
 
 ````markdown
 # Operations: <product name>

@@ -6,17 +6,16 @@
 
 ## Steps
 
-1. Work through the map, one ticket in each session. In a new session the builder types `/wayfinder` followed by the map's link (type it). The skill takes the next ticket, resolves it by its type, records the answer and closes it. The `wayfinder` skill describes the four types:
-   - A research ticket uses the `research` skill in a subagent with a fresh context. Several can run at once.
+1. Work through the map ticket by ticket. The Sessions table of the `onboard` skill says which session each ticket gets. The builder types `/wayfinder` followed by the map's link (type it). The skill takes the next ticket, resolves it by its type, records the answer and closes it. The `wayfinder` skill describes the four types:
+   - A research ticket uses the `research` skill. Several can run at once.
    - A prototype ticket uses the `prototype` skill. The builder reacts to something concrete.
    - A grilling ticket is a conversation that uses `grilling` and `domain-modeling`.
    - A task ticket is a piece of work that unblocks a decision.
-2. If the product has a screen, use the `design-direction` skill. It writes the design brief, starts three variants in clean sessions, takes the builder's choice and notes, and writes `docs/design.md`. When the map has a ticket about the look, this is its answer. Record it as `wayfinder` records an answer: comment on the ticket with the link to `docs/design.md`, close the ticket, and add the line to the map's "Decisions so far".
+2. If the product has a screen, use the `design-direction` skill. It writes the design brief, builds three variants, takes the builder's choice and notes, and writes `docs/design.md`. When the map has a ticket about the look, this is its answer. Record it as `wayfinder` records an answer: comment on the ticket with the link to `docs/design.md`, close the ticket, and add the line to the map's "Decisions so far".
 3. If a decision changes what the brief says, use the `handle-change` skill before you continue.
 
 ## Done when
 
-- The map has no open ticket: `gh issue view <map> --json subIssuesSummary` shows all tickets completed.
-- `docs/design.md` is on the main branch, or the brief says the product has no screen.
+The sign of this phase holds. The phase table of the `onboard` skill states it. `gh issue view <map> --json subIssuesSummary` reads its first fact.
 
 Then go to [Plan](3-plan.md).

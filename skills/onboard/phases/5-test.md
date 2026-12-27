@@ -6,19 +6,19 @@
 
 ## Steps
 
-Each numbered step starts in a clean session that receives only the files it names, because a session that built the product judges it kindly.
+Each numbered step starts in a clean session, as the Sessions table of the `onboard` skill says.
 
 1. **Evidence.** The builder types `/maintain-verification-skill` (type it), so that the feature map of `verify-<app>` holds every feature that Build added. Then run the `verify-<app>` skill against the staging address for every feature on the map. Keep the evidence where that skill says.
 2. **Consistency sweep.** Give a fresh session screenshots of every screen side by side, with `docs/design.md` and `GLOSSARY.md`. Ask it to list each difference in words, look or structure. File each difference as a ticket with the label `bug`.
-3. **Baseline review.** Go through the manual items in `docs/security.md`, and check the accessibility points that no tool can judge: keyboard order, focus that stays visible, and text that makes sense when read aloud.
-4. **Acceptance.** Create an issue with the label `acceptance`. Its first line is `Accepted commit: <the commit that staging runs>`, from `git rev-parse origin/main`. Copy each "Done means" line of the brief into a checklist, and link the evidence beside each line. Show the product to the stakeholder on staging. The stakeholder's yes, written as a comment, closes the issue. When the stakeholder has no GitHub account, the builder posts the stakeholder's words with the name and the date.
+3. **Baseline review.** Go through the list "Manual checks before a release" in `docs/security.md`. It holds the security and accessibility points that no tool can judge.
+4. **Acceptance.** Create an issue with the label `acceptance`. Its first line is `Accepted commit: <the commit that staging runs>`, from `git rev-parse origin/main`. Copy each "Done means" line of the brief into a checklist, and link the evidence beside each line. Show the product to the stakeholder on staging. The stakeholder's yes, written as a comment, closes the issue. The Work section of `AGENTS.md` says how a stakeholder with no GitHub account gives it.
 
-A defect goes back to Build: reproduce it with the `diagnosing-bugs` skill, and fix it through a ticket and a pull request. A fix that merges after the yes changes what was accepted, so update the `Accepted commit` line and ask the stakeholder again. If the product matches the spec but the spec was wrong, or the stakeholder asks for something new, use the `handle-change` skill.
+A ticket with the label `bug` goes the way of the defect row in the `handle-change` skill. A fix that merges after the yes changes what was accepted, so update the `Accepted commit` line and ask the stakeholder again. If the product matches the spec but the spec was wrong, or the stakeholder asks for something new, use the `handle-change` skill from its first step.
 
 ## Done when
 
-- The acceptance issue is closed, and its last comment is the stakeholder's yes.
-- No commit follows its `Accepted commit` on the main branch except the one `chore: release vX.Y.Z` commit of the `ship` skill.
+- The sign of this phase holds. The phase table of the `onboard` skill states it.
+- The last comment of the acceptance issue is the stakeholder's yes.
 - No issue with the label `bug` is open, or the acceptance issue says that the stakeholder ships with it.
 
 Then go to [Ship](6-ship.md).

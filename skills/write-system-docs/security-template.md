@@ -1,6 +1,6 @@
 # The security template
 
-Write this to `docs/security.md`. A security reviewer reads it to decide whether the product may go live, so every claim links to its evidence. The baseline rows come from [baseline.md](baseline.md). Write the version of each standard from that file into the first column.
+Write this to `docs/security.md`. A security reviewer reads it to decide whether the product may go live, so every claim links to its evidence. The baseline rows come from [baseline.md](baseline.md). Where a row has a `<version>` field, write the version from that file.
 
 ````markdown
 # Security: <product name>
@@ -41,7 +41,7 @@ The Test phase goes through this list, because no tool decides these points:
 
 ## Secrets and access
 
-<Where secrets live (the names, never the values), who can change them, who has admin rights on the repository and the hosting, and how access is removed when a person leaves.>
+<Which kinds of secrets exist and where they are kept, such as GitHub environments or the hosting's settings. `docs/operations.md` lists them by name. Who can change them, who has admin rights on the repository and the hosting, and how access is removed when a person leaves.>
 
 ## Dependencies
 

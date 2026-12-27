@@ -11,10 +11,6 @@
 
 ## Done when
 
-The "Done when" list of the `ship` skill holds. Its three main facts:
-
-- A release tag contains the accepted commit: `git tag --contains <accepted commit>`.
-- The production deploy of that tag passed, and the smoke run of `verify-<app>` passed on the production address.
-- The "Roll back" section of `docs/operations.md` has its "Last tested on" date.
+The sign of this phase holds, which the phase table of the `onboard` skill states, and the "Done when" list of the `ship` skill holds.
 
 Then go to [Improve](7-improve.md).

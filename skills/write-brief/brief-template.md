@@ -1,6 +1,6 @@
 # The brief template
 
-Write this to `docs/brief.md`. Replace each `<...>` field, and keep the headings, because other skills find their input by them. One page of 500 words is the limit.
+Write this to `docs/brief.md` and replace each `<...>` field. One page of 500 words is the limit.
 
 ````markdown
 # Brief: <product name>
@@ -49,4 +49,4 @@ Each line is something a person can do or see, and someone can check it.
 - <What nobody knows yet. Each one becomes a decision on the map.>
 ````
 
-Other skills read the lines `Comes from`, `Accepted by` and `Map`, the "Done means" checklist, the `Rules` line under "Constraints", and the sentence under "Screens". Keep their wording.
+Other skills find their input by the headings, the lines `Comes from`, `Accepted by` and `Map`, the "Done means" checklist, the `Rules` line under "Constraints", and the sentence under "Screens". Keep their wording.

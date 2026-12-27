@@ -1,6 +1,6 @@
 # Issue forms and the pull request template
 
-These files give stakeholders a clear way to report something and give every pull request the same shape. Write each block to the path in its heading. Replace `<owner>/<number>` with the board's owner and number. A new issue then lands on the board when its author can write to the board. The board's "Auto-add to project" workflow, which `board.md` turns on, covers everyone else.
+These files give stakeholders a clear way to report something and give every pull request the same shape. Write each block to the path in its heading. Replace `<owner>/<number>` in each `projects:` line with the board's owner and number. Section 5 of `board.md` says which issues that line puts on the board, and what covers the rest.
 
 Agents create issues with `gh issue create`, which does not use the forms. The forms are for people in the browser.
 

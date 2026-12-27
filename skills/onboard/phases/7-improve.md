@@ -9,7 +9,7 @@
 1. The builder types `/retro` (type it) in the session that did the most work, or names that session. It proposes improvements to the agents' environment: missing checks, rules to add or remove, slow tools.
 2. Record each piece of feedback from stakeholders and users as an issue. The builder types `/triage` (type it) to sort them, together with the changes that `handle-change` moved to after the release, which carry the label `enhancement`.
 3. The builder types `/maintain-verification-skill` (type it), so that the feature map matches the product as it is now.
-4. Read `AGENTS.md` once. Remove each rule that is stale or said twice, and each rule that an automatic check now enforces. Short rules get followed.
+4. Read `AGENTS.md` once. Remove each rule that is stale or said twice, and apply the file's own rule about a rule that became a check. Short rules get followed.
 5. A new need, or a problem that changed, starts a new loop. Use the `handle-change` skill. It names the earliest phase the change reaches.
 
 ## Done when

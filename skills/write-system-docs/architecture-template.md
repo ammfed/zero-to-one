@@ -1,6 +1,6 @@
 # The architecture template
 
-Write this to `docs/architecture.md`. It is part of the shared record, so every ticket session reads it first. Aim for two pages. For a section that does not apply, keep the heading with one line that says why.
+Write this to `docs/architecture.md`, which is part of the shared record. Aim for two pages.
 
 ````markdown
 # Architecture: <product name>
@@ -60,5 +60,5 @@ Reference slice: <the merged first ticket, whose code shows all of this, with pa
 
 ## Quality needs
 
-<Only the needs the brief names, each with a number: load, response time, availability, supported browsers and devices.>
+<The needs that the brief names, each with a number: load, response time, availability, supported browsers and devices. A need that nobody asked for adds work and has no reader.>
 ````

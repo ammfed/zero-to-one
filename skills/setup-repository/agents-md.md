@@ -36,22 +36,23 @@ When the shared record and a ticket disagree, name the difference in the pull re
 
 ## Work
 
-- One ticket, one short branch, one pull request. Name the branch `<issue number>-<few-words>`.
+- One ticket, one short branch, one pull request, so that each change is small enough to review and two builders' changes do not collide. Name the branch `<issue number>-<few-words>`.
 - Claim a ticket before you start: assign it to yourself. A ticket with an assignee belongs to someone else, so take another.
 - Keep the ticket's status on the board true, with the commands in `docs/agents/board.md`: In progress when you claim it, In review when its pull request opens, Done when it merges. Stakeholders read the board, so a wrong status misleads them.
 - A pull request body follows `.github/pull_request_template.md`. Its first line is `Closes #<ticket>`, so that the merge closes the ticket.
 - Work in your own copy of the code, a clone or a worktree, so that two agents never edit the same folder.
 - Commit messages and pull request titles follow Conventional Commits (`feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`), because the release notes are built from them.
 - The main branch takes changes only through a pull request with passing checks, merged by squash. Once the pipeline exists, each merge deploys to staging, so the main branch must always work.
-- A new issue goes on the board with a phase, as `docs/agents/board.md` shows. The spec issue carries the label `spec`.
+- A new issue goes on the board with a phase, as `docs/agents/board.md` shows, because the board is where stakeholders look for it. The spec issue carries the label `spec`, which is how the skills find it.
+- A stakeholder with no GitHub account decides through a builder. The builder posts the stakeholder's words on the issue, with the name and the date, so that the decision has a record.
 
 ## Checks
 
-- While you work, run the tests for what you changed. Run the full suite once before the pull request. The pipeline runs every test on every pull request, so a change cannot break an earlier slice unseen.
-- Do what the ticket asks. List other work you noticed at the end of the pull request, for a new ticket.
+- While you work, run the tests for what you changed. Run the full suite once before the pull request, so that the pipeline's run of it brings no surprise.
+- Do what the ticket asks, so that the pull request stays small enough to review. List other work you noticed at the end of the pull request, for a new ticket.
 - A risky change (stored data, sign-in, payments, deletion) gets as much checking as it needs. Say in the pull request what you checked.
 - A review runs in a clean session that reads the change, the ticket and the shared record. The session that wrote the code judges it too kindly.
-- Prefer an automatic check to a written rule. When a rule in this file becomes a check, remove the rule.
+- Prefer an automatic check to a written rule, because a check cannot be forgotten. When a rule in this file becomes a check, remove the rule.
 
 ## Project rules
 

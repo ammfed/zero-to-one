@@ -9,16 +9,14 @@ metadata:
 
 A model asked for "a nice page" returns the average of all pages. This skill replaces that request with real content, real reference pictures and the builder's own judgment, and it fixes the result in one file that every later ticket follows.
 
-The result is `docs/design.md` on the main branch, and a rubric that the builder scored at 4 or more on every line.
+The result is `docs/design.md` on the main branch, with the builder's scores at its end.
 
 ## 1. Write the design brief
 
-Write `docs/design/brief.md` from [design-brief-template.md](design-brief-template.md), with the builder. Take the people and the real content from `docs/brief.md`. Ask the builder for:
+Write `docs/design/brief.md` from [design-brief-template.md](design-brief-template.md), with the builder. Take the people and the real content from `docs/brief.md`, and ask the builder for the rest. Each section of the template says what it needs. Two answers need your help:
 
-- **Reference pictures**, saved in `docs/design/references/`: screenshots of products the builder likes, a sketch on paper, a photograph of the place or the thing the product is about. Give models the picture itself. A description of a picture loses what made it good.
-- **Three to five feel words**, and for each word one thing it rules out. "Calm, so no badges that count" tells a model more than "calm".
-- **The most characteristic thing** of the subject: the one object, number or moment that this product is about. The first screen is built around it.
-- **The sources of icons and pictures**: an icon set by name, real photographs, the builder's own drawings.
+- **Reference pictures.** Screenshots of products the builder likes, a sketch on paper, a photograph of the place or the thing the product is about. Give models the picture itself. A description of a picture loses what made it good.
+- **Feel words.** Ask for three to five, and for each word one thing it rules out. "Calm, so no badges that count" tells a model more than "calm".
 
 A builder with no pictures still has taste. Show three or four well-known products in different styles and ask which is closest and what is wrong with it.
 
@@ -44,7 +42,7 @@ Then start a critic with a fresh context. It receives the screenshot, the design
 
 ## 5. Write the design direction
 
-Write `docs/design.md` from [design-md-template.md](design-md-template.md): the tokens, the layout rules, the patterns, the voice and the one memorable thing. The cells that name a place in code stay open until Build, where the first ticket that builds a screen fills them in. It is part of the shared record, so every ticket session reads it and every review checks against it. Keep the chosen screenshot in `docs/design/` beside it.
+Write `docs/design.md` from [design-md-template.md](design-md-template.md): the tokens, the layout rules, the patterns, the voice and the one memorable thing. The cells that name a place in code stay open, as the template marks them. Keep the chosen screenshot in `docs/design/` beside it.
 
 ## 6. The builder scores
 
@@ -62,5 +60,5 @@ A score below 4 means the design brief missed something. Go back to step 1 with 
 
 ## Done when
 
-- `docs/design/brief.md`, the reference pictures and `docs/design.md` are on the main branch.
-- The builder scored every line at 4 or more, and the scores are recorded at the end of `docs/design.md`.
+- `docs/design.md` is where the sign of the Prototype phase in the `onboard` skill expects it, and `docs/design/brief.md` and the reference pictures are on the same branch.
+- The builder's scores are recorded at the end of `docs/design.md`, and step 6 sends none of them back.

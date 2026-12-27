@@ -13,12 +13,12 @@ The builder decides two things here, the version number and the approval of the 
 
 ## 1. Check that the product is ready
 
-Read the facts, and stop with a clear report if one fails:
+Read the facts that end the Build phase and the Test phase, and stop with a clear report if one fails. The `onboard` skill is their one home: the signs in its phase table, and the "Done when" lists in its files `phases/4-build.md` and `phases/5-test.md`.
 
-- The newest acceptance issue is closed with the stakeholder's yes: `gh issue list --label acceptance --state closed --limit 1`. Its first line names the accepted commit.
-- The main branch holds the accepted work and nothing else: `git fetch origin && git log <accepted commit>..origin/main --oneline` prints nothing, or the one line `chore: release vX.Y.Z` of step 3. Other work that merged after the yes was not accepted, so it goes back to the Test phase.
-- The newest `ci.yml` run and the newest `deploy.yml` run passed for the head of the main branch: `gh run list --branch main --commit "$(git rev-parse origin/main)" --json workflowName,conclusion`.
-- No issue with the label `bug` is open, or the acceptance issue says that the stakeholder ships with it.
+Two commands read the facts that the later steps use:
+
+- `gh issue list --label acceptance --state closed --limit 1` shows the newest acceptance issue. Its first line names the accepted commit.
+- `git fetch origin && git log <accepted commit>..origin/main --oneline` lists what merged after the accepted commit. The Test phase file says what to do with work that is not accepted.
 
 An earlier session may have started this release. When the `chore: release vX.Y.Z` commit is already on the main branch, steps 2 and 3 are done: take the version from `CHANGELOG.md` and continue at step 4. When `gh release view vX.Y.Z` already shows the release, continue at step 5. A second run of a finished step would add a second changelog entry.
 
@@ -42,10 +42,9 @@ Put the changelog on the main branch through a pull request titled `chore: relea
 
 Read `## zero-to-one` in `AGENTS.md` first. When it records that production has no approval step, the release command itself puts the version live. Then say so to the builder and wait for the yes before you run it.
 
-The pull request of step 3 put one commit after the accepted commit. Check that it is the only one, as step 1 allows, and release the head of the main branch:
+The pull request of step 3 put one commit on the main branch. Run the second command of step 1 again, and check that the sign of the Test phase still holds. Then release the head of the main branch:
 
 ```bash
-git fetch origin && git log <accepted commit>..origin/main --oneline   # one line: chore: release vX.Y.Z
 gh release create vX.Y.Z --target "$(git rev-parse origin/main)" --title "vX.Y.Z" --notes-file <file with this version's notes>
 ```
 
@@ -75,9 +74,8 @@ Draft a short note for the builder to send: what people can do now, the address,
 
 ## Done when
 
-- `gh release view vX.Y.Z` shows the release with its notes and attached files, and `git tag --contains <accepted commit>` prints the tag.
-- The deploy run of the tag passed, and the smoke run passed on the production address.
-- `docs/operations.md` is complete on the main branch, with the "Last tested on" date in its "Roll back" section.
+- Every check of step 6 passed.
+- The changes of step 7 are on the main branch.
 - The builder has the note for the stakeholders.
 
 Then the Improve phase starts, as the `onboard` skill describes.

@@ -57,7 +57,7 @@ Update each affected item in order, from the earliest document down, so that eac
 3. **Tickets:** close each ticket that is no longer needed with the reason. Edit open tickets. Create new ones as sub-issues of the spec, each with its `## Follow` section. Comment on a ticket that someone is working on, so that its assignee sees the change.
 4. **Checks:** the builder types `/maintain-verification-skill` when the features changed.
 
-Repeat only the steps of the workflow that the list names. A changed brief does not mean new design variants unless the design depends on what changed.
+Repeat the steps of the workflow that the list names, and leave the others, because their results are still true. A changed brief does not mean new design variants unless the design depends on what changed.
 
 When you hand a changed ticket to a session, say three things: what changed, that everything not named stays as it is, and that the checks are the same as before plus the ones for the change. A session that is told only the new state rebuilds what already worked.
 

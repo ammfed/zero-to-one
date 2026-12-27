@@ -2,7 +2,7 @@
 
 The files below are templates in Markdown. Write each one to the path in its heading and replace every `<...>` field with the real command of the stack. The action versions are the ones in GitHub's documentation on 27 December 2026. Dependabot, set up at the end of this file, proposes newer ones.
 
-Workflows get the least permission that works. `permissions: contents: read` at the top is the default for every job, and a job that needs more asks for it by name.
+Workflows get the least permission that works, so that a faulty step or a compromised action can change little. `permissions: contents: read` at the top is the default for every job, and a job that needs more asks for it by name.
 
 A `run:` script takes a value from GitHub through an environment variable, as the templates do, and holds no `${{ ... }}` expression. GitHub pastes an expression into the script as text, so a tag or branch name that holds shell characters would run as a command.
 
@@ -32,7 +32,7 @@ jobs:
       - uses: actions/checkout@v6
       # <Set up the stack here. For Node: actions/setup-node@v7 with node-version-file and cache.>
       - name: Install
-        run: <install exactly what the lock file names>
+        run: <install what the lock file names>
       - name: Lint
         run: <lint command>
       - name: Type check
@@ -54,6 +54,7 @@ jobs:
 
 Notes for filling it in:
 
+- **Install from the lock file**, so that the pipeline tests the same versions of the dependencies that the builder ran.
 - **Every test, every time.** The Test step runs the whole suite. A pull request that runs only its own tests cannot show that it broke an earlier slice.
 - **Accessibility.** For a product with screens, run an automated check against the built pages: axe-core through the browser test tool of the stack, or `pa11y-ci`. It finds missing labels and low contrast. The Test phase checks by hand what no tool can judge. Remove the step for a product with no screen.
 - **Dependency review** fails a pull request that adds a dependency with a known vulnerability. Remove the job when GitHub refuses it for the plan.

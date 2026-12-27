@@ -1,6 +1,6 @@
 # The compliance baseline
 
-This is the international baseline of zero-to-one. Each row names a public standard, the version read on 27 December 2026, what it asks in plain words, and where this workflow meets it. The baseline table of `security-template.md` gives the shape of a project's own table. This file is the source for its rows, and the project records its own evidence there. Rules of a country, a sector or an organization go in the "Project rules" section of that file. They add to this baseline.
+This is the international baseline of zero-to-one. Each row names a public standard, the version read on 27 December 2026, what it asks in plain words, and where this workflow meets it. A project records its own evidence in the baseline table of its `docs/security.md`. The "Project rules" section of that file holds what adds to this baseline.
 
 Check the source for a newer version when you set up a project. A standard that moved on is a fact to record in the project, with the version the project follows.
 

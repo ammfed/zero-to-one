@@ -4,7 +4,7 @@
 
 ## Merge settings
 
-Squash merge is the only merge method, so that one ticket is one commit on the main branch and the commit carries the pull request's title. Merged branches are deleted, so that stale branches do not pile up. A second run sets the same values again.
+The command sets the merge method that the Work section of the project's `AGENTS.md` names, and switches the two others off. One ticket is then one commit on the main branch, and the commit carries the pull request's title. Merged branches are deleted, so that stale branches do not pile up. A second run sets the same values again.
 
 ```bash
 gh api --method PATCH repos/<owner>/<name> \
@@ -15,7 +15,7 @@ gh api --method PATCH repos/<owner>/<name> \
 
 ## Security settings
 
-Turn on what the plan allows. A refusal here does not stop the setup: record it and go on. A second run changes nothing that is already on.
+Turn on what the plan allows. A refusal here does not stop the setup: go on, and handle it as "When the plan refuses a feature" below says. A second run changes nothing that is already on.
 
 ```bash
 gh api --method PUT repos/<owner>/<name>/vulnerability-alerts        # alerts for vulnerable dependencies
@@ -31,7 +31,7 @@ The first two work in every repository. Secret scanning blocks a push that holds
 
 ## The ruleset for the main branch
 
-The rules: nobody deletes the main branch, nobody rewrites its history, and every change arrives through a pull request merged by squash. `<approvals>` is `0` for one builder and `1` for a team.
+The ruleset makes GitHub enforce what the Work section of the project's `AGENTS.md` asks of the main branch. It also blocks deleting the branch and rewriting its history, because either one loses merged work. `<approvals>` is the number that question 4 of the main file gives.
 
 Look first, because a second ruleset with the same name would apply twice:
 
@@ -95,8 +95,8 @@ What a private repository gets depends on the plan of the account. This table is
 
 Give the builder these choices, with your recommendation first:
 
-1. **Make the repository public.** Every feature works at no cost. Recommend it when nothing in the project is confidential. The builder decides this, because it shows the code to everyone: `gh repo edit <owner>/<name> --visibility public --accept-visibility-change-consequences`. Then run this file's steps again.
-2. **Move to a paid plan** and keep the repository private. Only the builder can do this, on GitHub's billing page. Then run this file's steps again.
+1. **Make the repository public.** Every feature works at no cost. Question 3 of the main file says when to recommend it. The builder decides this, because it shows the code to everyone: `gh repo edit <owner>/<name> --visibility public --accept-visibility-change-consequences`. Then run this file's steps again.
+2. **Move to a paid plan** and keep the repository private. The builder does this on GitHub's billing page, because it is a payment. Then run this file's steps again.
 3. **Continue without enforced rules.** The rules stay written in `AGENTS.md` and agents follow them, but GitHub does not stop a direct push. This is acceptable for one builder, and a risk for a team.
 
-Record the choice and its date under `## zero-to-one` in `AGENTS.md`, so that later sessions know which protections exist.
+Record each refusal, and the builder's choice with its date, under `## zero-to-one` in `AGENTS.md`, so that later sessions know which protections exist.

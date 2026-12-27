@@ -1,6 +1,6 @@
 # Signs of a generic page
 
-Give this list to the critic session with the screenshot and the design brief. Each sign is a default that models reach for on any subject. A sign is acceptable when the design brief asks for it, or when the content gives it a reason. Otherwise the critic names it, and the author replaces it with a choice that comes from the subject.
+This list is for the critic session of step 4 in the main file. Each sign is a default that models reach for on any subject. A sign is acceptable when the design brief asks for it, or when the content gives it a reason. Otherwise the critic names it, and the author replaces it with a choice that comes from the subject.
 
 The list follows the calibration notes in Anthropic's frontend-design skill (`skills/frontend-design/SKILL.md` in https://github.com/anthropics/skills), reworded and extended with the tests below.
 

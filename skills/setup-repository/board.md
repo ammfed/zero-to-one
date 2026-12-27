@@ -54,7 +54,7 @@ Skip it when `field-list` already shows Phase.
 
 ## 4. Views
 
-Three views answer three readers. Look first with the read-back command at the end of this file, and create only the views that are missing.
+Three views answer three readers. Look first with the read-back command at the end of this file, and create the views that are missing. A view created twice shows twice on the board.
 
 | View | Layout | Filter | For |
 | --- | --- | --- | --- |
@@ -83,21 +83,21 @@ If GitHub refuses these calls, the board still works with its default view. Then
 
 ## 5. Access and the board's own workflows
 
-A new board is private, and only its owner sees it. Give access to the people the builder named. Each call below sends an invitation in the builder's name, so say who gets what and wait for the builder's yes:
+A new board is private, and only its owner sees it. Give access to the people the builder named. Each call below sends an invitation in the builder's name, so say who gets what and wait for the builder's yes. The last command is for a public repository, because a public board would show the issue titles of a private one:
 
 ```bash
 gh api --method PUT repos/<owner>/<name>/collaborators/<login> -f permission=push   # another builder
 gh api --method PUT repos/<owner>/<name>/collaborators/<login> -f permission=pull   # a stakeholder, for a private repository
-gh project edit <number> --owner <owner> --visibility PUBLIC                        # only when the repository is public
+gh project edit <number> --owner <owner> --visibility PUBLIC                        # a public repository
 ```
 
 `gh` cannot do the next three settings, so the builder does them in the browser in one visit. Open the board with `gh project view <number> --owner <owner> --web` and say what to click:
 
 1. **A private board:** in the board's menu, Settings, then Manage access, add each builder with the role Write and each stakeholder with the role Read.
 2. **Workflows, "Auto-add to project":** turn it on for this repository, so that every new issue lands on the board. The `projects:` line in the issue forms adds an issue only when its author can write to the board, which stakeholders cannot.
-3. **Workflows, "Item closed" and "Pull request merged":** each one sets Status to Done. Choose Done again and save, because step 2 replaced the options they pointed at.
+3. **Workflows, "Item closed" and "Pull request merged":** each one sets Status to Done. Choose Done again and save, because section 2 replaced the options they pointed at.
 
-A stakeholder with no GitHub account cannot open a private board. The builder then shows it, and records that stakeholder's decisions on GitHub in the stakeholder's words, with the name and the date.
+A stakeholder with no GitHub account cannot open a private board. The builder then shows it. The Work section of `AGENTS.md` says how that stakeholder's decisions get their record.
 
 ## 6. Record it for other sessions
 
@@ -125,7 +125,7 @@ The Work section of `AGENTS.md` says when a ticket's status moves.
 
 ## Read back
 
-`gh project field-list <number> --owner <owner> --format json --jq '.fields[] | select(.options) | {name, options: [.options[].name]}'` shows Status with five options and Phase with eight. The views of a board owned by a person:
+`gh project field-list <number> --owner <owner> --format json --jq '.fields[] | select(.options) | {name, options: [.options[].name]}'` prints the options of Status and of Phase. The views of a board owned by a person:
 
 ```bash
 gh api graphql -f owner=<owner> -F number=<number> -f query='

@@ -1,6 +1,6 @@
 # The design brief template
 
-Write this to `docs/design/brief.md`. A variant session receives this text, the reference pictures and the real content, and nothing else, so it must stand alone. Put pictures in `docs/design/references/` and name each one in the brief with what the builder likes about it.
+Write this to `docs/design/brief.md`. It must stand alone, because step 2 of the main file gives a variant session nothing of the conversation. Put pictures in `docs/design/references/` and name each one in the brief with what the builder likes about it.
 
 ````markdown
 # Design brief: <product name>
@@ -21,7 +21,7 @@ Comes from: `docs/brief.md`
 
 ## Real content
 
-<The real texts, names, numbers and pictures for the first screen. Paste them or link the files. A variant uses this content only, because a screen built around invented content looks generic.>
+<The real texts, names, numbers and pictures for the first screen. Paste them or link the files. A variant uses this content and invents none, so that the builder judges the real thing.>
 
 ## Feel
 
@@ -42,4 +42,4 @@ Comes from: `docs/brief.md`
 <What the builder already decided and no variant may change: a logo, brand colors, a language and its reading direction, an existing product it must sit beside. Write "Nothing" when nothing is fixed.>
 ````
 
-A variant follows the "Fixed" section exactly, and makes its own choices only where the brief leaves room.
+A variant follows the "Fixed" section exactly, because the builder already decided those points. It makes its own choices where the brief leaves room.

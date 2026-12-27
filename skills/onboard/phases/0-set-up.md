@@ -12,8 +12,8 @@
 
 ## Done when
 
+- The sign of this phase holds. The phase table of the `onboard` skill states it.
 - The "Done when" list of the `setup-repository` skill holds.
-- `docs/agents/issue-tracker.md` is on the main branch.
-- The section `## Agent skills` is in `AGENTS.md`, or in `CLAUDE.md` when the project already had that file.
+- The section `## Agent skills` exists, in the file where `/setup-matt-pocock-skills` put it.
 
 Then go to [Research](1-research.md).

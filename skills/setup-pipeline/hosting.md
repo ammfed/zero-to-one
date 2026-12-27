@@ -12,7 +12,7 @@ Ask what the product is, and recommend from this table. Say what each choice nee
 | A web app with server code or a database | A managed platform that deploys from a command and offers a preview environment | An account, and a token stored as a secret |
 | Software for an organization that has its own cloud | What the organization already runs | Access from the organization's platform team |
 
-Prefer the option with the fewest new accounts that meets the constraints in the brief, such as where data may live. Record the choice, the reason and the cost as an ADR.
+Prefer the option with the fewest new accounts that meets the constraints in the brief, such as where data may live. Recommend one option with its cost. The hosting is hard to reverse, so record the decision as the `write-system-docs` skill says for such a choice.
 
 ## Environments
 
@@ -85,7 +85,7 @@ The two inputs are the way back. `gh workflow run deploy.yml -f ref=<earlier tag
 
 ## GitHub Pages with staging in a subfolder
 
-GitHub Pages gives a repository one site. This variant keeps production at the root of the site and staging under `/staging/`, on a branch named `gh-pages` that only the pipeline writes. The site must use relative links, or take its base path from a build setting, because it is served from two paths.
+GitHub Pages gives a repository one site. This variant keeps production at the root of the site and staging under `/staging/`, on a branch named `gh-pages`. After the start below, the pipeline is its one writer, because a change by hand would be lost at the next deploy. The site must use relative links, or take its base path from a build setting, because it is served from two paths.
 
 Create the branch and turn Pages on before the first deploy, so that the first run finds an address that answers:
 

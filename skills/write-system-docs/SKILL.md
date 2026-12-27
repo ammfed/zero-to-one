@@ -7,7 +7,7 @@ metadata:
 
 # Write the system documents
 
-Three short documents let people outside the build trust and run the product. Each one has named readers, and each one holds only what those readers need.
+Three short documents let people outside the build trust and run the product. Each one has named readers and holds what those readers need.
 
 | Document | Written | Readers | Template |
 | --- | --- | --- | --- |
@@ -28,24 +28,24 @@ Follow the template, and apply these rules to all three:
 - **Decisions with reasons.** Write what was decided and why. A reader can then judge a new case, and a reviewer can check the choice.
 - **Only what is true here.** For a section that does not apply to this product, keep the heading with one line that says why. General text hides the specific facts a reviewer looks for.
 - **The project's words.** Use the terms of `GLOSSARY.md`.
-- **A `Comes from:` line** at the top that names the sources. The `handle-change` skill follows these lines when a source changes.
+- **The `Comes from:` line** of each template stays at the top and names the real sources. The file `documents.md` of the `onboard` skill says what reads it.
 - **Links for detail.** Link an ADR, a pipeline file or a GitHub page. A copy of their content goes stale.
 
 A choice that is hard to reverse (the stack, the hosting, the data store, the sign-in method) gets an ADR in `docs/adr/`, in the format of the `domain-modeling` skill. Record these four choices even when that skill's own conditions would skip one, because `setup-pipeline` and later sessions read them. Propose each such choice to the builder with your recommendation and its cost before you write it down.
 
 ### Architecture
 
-The part that keeps tickets consistent is "Where code goes" and "How a slice is built". Write them exactly enough that two agents on two tickets put the same kind of code in the same place. The first ticket of Build names its own slice there as the reference slice after it merges.
+The part that keeps tickets consistent is "Where code goes" and "How a slice is built". Write them exactly enough that two agents on two tickets put the same kind of code in the same place. The template marks the places that Build fills in later.
 
 ### Security
 
-Start from the data: what the product stores, how sensitive it is, and who may see it. Then the threats at each point where data enters or leaves. Then fill the baseline table of the template. [baseline.md](baseline.md) is the source for its rows: it lists each standard with its version, what it asks and how this workflow meets it.
+Start from the data: what the product stores, how sensitive it is, and who may see it. Then the threats at each point where data enters or leaves. Then fill the baseline table of the template from [baseline.md](baseline.md).
 
-The "Project rules" section holds what this project must meet beyond the baseline: the regulations of its sector or country, and the standards of its organization. Take them from "Constraints" in the brief. Ask the builder who in their organization knows these rules when the brief says "none known" for a product that stores personal data or serves a regulated sector.
+Take the content of the "Project rules" section from "Constraints" in the brief. Ask the builder who in their organization knows these rules when the brief says "none known" for a product that stores personal data or serves a regulated sector.
 
 ### Operations
 
-Write the draft when the pipeline exists, and complete it in Ship. Test each instruction as you write it. A roll back step that nobody ran is a guess, so run it once on staging, as the `setup-pipeline` skill shows, and record the date.
+Test each instruction as you write it. A roll back step that nobody ran is a guess, so run it once on staging, as the `setup-pipeline` skill shows, and record the date.
 
 ## 3. Check with a fresh reader
 
@@ -53,6 +53,6 @@ Start a subagent with a fresh context for each document. Give it the document an
 
 ## Done when
 
-- The document is on the main branch through a pull request, with its `Comes from:` line.
+- The document went to the main branch through a pull request and kept its `Comes from:` line.
 - The fresh reader could answer its question from the document and its links.
 - For security: every row of the baseline table has a status, and every open risk names who accepted it.
