@@ -1,0 +1,13 @@
+{
+  "name": "zero-to-one",
+  "owner": {
+    "name": "ammfed"
+  },
+  "plugins": [
+    {
+      "name": "zero-to-one",
+      "source": "./",
+      "description": "A guided workflow from a problem or an idea to deployed production software, in eight phases."
+    }
+  ]
+}

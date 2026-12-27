@@ -1,0 +1,10 @@
+{
+  "name": "zero-to-one",
+  "version": "0.1.0",
+  "description": "A guided workflow from a problem or an idea to deployed production software, in eight phases: Set up, Research, Prototype, Plan, Build, Test, Ship, Improve.",
+  "author": {
+    "name": "ammfed"
+  },
+  "repository": "https://github.com/ammfed/zero-to-one",
+  "keywords": ["workflow", "onboarding", "delivery", "github", "skills"]
+}

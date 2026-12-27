@@ -1,0 +1,10 @@
+{
+  "id": "zero-to-one",
+  "name": "Zero to one",
+  "description": "A guided workflow from a problem or an idea to deployed production software, in eight phases.",
+  "author": "ammfed",
+  "version": "0.1.0",
+  "firstmate": "guide.md",
+  "firstmateWhen": "an ask to build a product from a problem or an idea, and any task in a project that uses the zero-to-one workflow.",
+  "skills": "skills"
+}

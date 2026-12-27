@@ -1,0 +1,356 @@
+{
+  "about": "The record of every skill copied from an outside source: where it comes from, at which version and commit, and the SHA-256 of each copied file. scripts/check.mjs compares the files in skills/ with this record.",
+  "sources": [
+    {
+      "id": "mattpocock-skills",
+      "name": "Matt Pocock's skills",
+      "repository": "https://github.com/mattpocock/skills",
+      "version": "1.3.2",
+      "tag": "v1.3.2",
+      "commit": "d1478fcb140db0b93c0c8df17bcfd311844749d0",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock"
+    },
+    {
+      "id": "pstack",
+      "name": "pstack by Lauren Tan (poteto)",
+      "repository": "https://github.com/cursor/plugins",
+      "folder": "pstack",
+      "version": "0.15.51",
+      "commit": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Lauren Tan"
+    }
+  ],
+  "copied": [
+    {
+      "skill": "code-review",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/code-review",
+      "files": {
+        "SKILL.md": "9c921a8d88138a41401d8897ca1bb852088ab1b7b605cdd04edc13e3e8aab6dd"
+      },
+      "omitted": [
+        {
+          "file": "agents/openai.yaml",
+          "reason": "Display settings for one other agent. An Infinitary runbook holds no .yaml file, and the SKILL.md frontmatter carries the same invocation rule."
+        }
+      ]
+    },
+    {
+      "skill": "codebase-design",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/codebase-design",
+      "files": {
+        "DEEPENING.md": "f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1",
+        "DESIGN-IT-TWICE.md": "c222ab5a82e0405672eb9062d62496139a08828e45d07fc5f18e4952c10fac1a",
+        "SKILL.md": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2"
+      },
+      "omitted": [
+        {
+          "file": "agents/openai.yaml",
+          "reason": "Display settings for one other agent. An Infinitary runbook holds no .yaml file, and the SKILL.md frontmatter carries the same invocation rule."
+        }
+      ],
+      "addedBecause": "The tdd skill calls it."
+    },
+    {
+      "skill": "create-verification-skill",
+      "source": "pstack",
+      "path": "pstack/skills/create-verification-skill",
+      "files": {
+        "SKILL.md": "d353973547bf8ad8977eca645f4cd4feaed0d32f4b43d1448f906b0a76c4d694",
+        "references/feature-map-example/README.md": "cb7bd782cf89968a4ba3d58a5151db837430db92d19a6f52a906973b77b516ba",
+        "references/feature-map-example/create-note.md": "644a44c74f35d38c2feb7cd05a0121fdebbb623e8dc376c185b565a581d1ccf7",
+        "references/feature-map-example/search.md": "6e87b9e7f2791a7776ba1bb83f371cd285c306c67f19d245cc4dd6ca3015c823"
+      }
+    },
+    {
+      "skill": "diagnosing-bugs",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/diagnosing-bugs",
+      "files": {
+        "SKILL.md": "0b704e5693450b606adea0ca74598dbed395d19e34ad16f9939da35a3a6537a6",
+        "scripts/hitl-loop.template.md": "145b454c2eea337402f2e2e22f472c17dedd96a2f79e5537a92e789616efd6ab"
+      },
+      "omitted": [
+        {
+          "file": "agents/openai.yaml",
+          "reason": "Display settings for one other agent. An Infinitary runbook holds no .yaml file, and the SKILL.md frontmatter carries the same invocation rule."
+        }
+      ],
+      "changed": [
+        {
+          "file": "SKILL.md",
+          "upstreamFile": "SKILL.md",
+          "upstreamSha256": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d",
+          "reason": "Two mentions of scripts/hitl-loop.template.sh now name scripts/hitl-loop.template.md."
+        },
+        {
+          "file": "scripts/hitl-loop.template.md",
+          "upstreamFile": "scripts/hitl-loop.template.sh",
+          "upstreamSha256": "35103539fc36873eea36074769ad454f9379d6fc8b2dc0e26ce987fd3bfe5503",
+          "reason": "The script sits unchanged inside a Markdown code block, because an Infinitary runbook holds no executable file."
+        }
+      ]
+    },
+    {
+      "skill": "domain-modeling",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/domain-modeling",
+      "files": {
+        "ADR-FORMAT.md": "944c92aa790e8fbdc9199640b170979abb8a34ba8d0fe18c2a01a63bce140ca0",
+        "GLOSSARY-FORMAT.md": "21dcc40cdec8e151a829b98ab1517c1867bc444e3665134a98c6983411996801",
+        "SKILL.md": "7b925d7b1e341a2eeae33ad68a8a8c0ab889a38ddd22a7598e4c240e5a7556a3"
+      },
+      "omitted": [
+        {
+          "file": "agents/openai.yaml",
+          "reason": "Display settings for one other agent. An Infinitary runbook holds no .yaml file, and the SKILL.md frontmatter carries the same invocation rule."
+        }
+      ]
+    },
+    {
+      "skill": "grilling",
+      "source": "mattpocock-skills",
+      "path": "skills/productivity/grilling",
+      "files": {
+        "SKILL.md": "a146842ed93ca43d833550fa9adf02e58cb63c83fea9d4b4522995b82242d4e2"
+      },
+      "omitted": [
+        {
+          "file": "agents/openai.yaml",
+          "reason": "Display settings for one other agent. An Infinitary runbook holds no .yaml file, and the SKILL.md frontmatter carries the same invocation rule."
+        }
+      ]
+    },
+    {
+      "skill": "handoff",
+      "source": "mattpocock-skills",
+      "path": "skills/productivity/handoff",
+      "files": {
+        "SKILL.md": "4cbb043950dad2ffd3662ff1a5a0b51ae676004b5cae10e3787e8ee7a4ee69d3"
+      },
+      "omitted": [
+        {
+          "file": "agents/openai.yaml",
+          "reason": "Display settings for one other agent. An Infinitary runbook holds no .yaml file, and the SKILL.md frontmatter carries the same invocation rule."
+        }
+      ]
+    },
+    {
+      "skill": "implement",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/implement",
+      "files": {
+        "SKILL.md": "483bdc4ccf4ac31d86ac7beeaa0d0db80313e71e120bb8c59b3196ae5decd53d"
+      },
+      "omitted": [
+        {
+          "file": "agents/openai.yaml",
+          "reason": "Display settings for one other agent. An Infinitary runbook holds no .yaml file, and the SKILL.md frontmatter carries the same invocation rule."
+        }
+      ]
+    },
+    {
+      "skill": "implement-spec",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/implement-spec",
+      "files": {
+        "SKILL.md": "8d8300f7f12325dbfc99cad124a4bcc96ac0d02d0b2d73dfb348e9262afacfc4"
+      },
+      "omitted": [
+        {
+          "file": "agents/openai.yaml",
+          "reason": "Display settings for one other agent. An Infinitary runbook holds no .yaml file, and the SKILL.md frontmatter carries the same invocation rule."
+        }
+      ]
+    },
+    {
+      "skill": "maintain-verification-skill",
+      "source": "pstack",
+      "path": "pstack/skills/maintain-verification-skill",
+      "files": {
+        "SKILL.md": "515c0eaa054b3f6be1b1fb06f2c2f173c80fddb58bbcac57576f89c479bc68e8"
+      }
+    },
+    {
+      "skill": "pr",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/pr",
+      "files": {
+        "CREDITS.md": "a7a087127665d7298a72280ef6e19c41ad8404523712a788c8dc3ab414bc2497",
+        "SKILL.md": "ab63f1cf78647389edcd386c9427c5dfca27ed2836930c24773ffee834c19bcd"
+      },
+      "omitted": [
+        {
+          "file": "agents/openai.yaml",
+          "reason": "Display settings for one other agent. An Infinitary runbook holds no .yaml file, and the SKILL.md frontmatter carries the same invocation rule."
+        }
+      ]
+    },
+    {
+      "skill": "prototype",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/prototype",
+      "files": {
+        "LOGIC.md": "f61c7d249e786a79ef289018901c348271e1798dd0b0bc5607b5c6f4d4a01ab9",
+        "SKILL.md": "714de632d116bb73f65cdb5a882db15b9369a6713b9a47c0fad827848f0bfbe3",
+        "UI.md": "723211e878acbc7b6ff09755263f3295cde724ba902ff0064da41eed51d45ad3"
+      },
+      "omitted": [
+        {
+          "file": "agents/openai.yaml",
+          "reason": "Display settings for one other agent. An Infinitary runbook holds no .yaml file, and the SKILL.md frontmatter carries the same invocation rule."
+        }
+      ]
+    },
+    {
+      "skill": "research",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/research",
+      "files": {
+        "SKILL.md": "1f629e18ab899412683bc6a1c4efb4339999e27c2fdac328f26ee10a8c031d33"
+      },
+      "omitted": [
+        {
+          "file": "agents/openai.yaml",
+          "reason": "Display settings for one other agent. An Infinitary runbook holds no .yaml file, and the SKILL.md frontmatter carries the same invocation rule."
+        }
+      ]
+    },
+    {
+      "skill": "retro",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/retro",
+      "files": {
+        "SKILL.md": "33fbc28568e3146f20fd908b12998bc0ab30aa4f4c87288199a40793efa94696"
+      },
+      "omitted": [
+        {
+          "file": "agents/openai.yaml",
+          "reason": "Display settings for one other agent. An Infinitary runbook holds no .yaml file, and the SKILL.md frontmatter carries the same invocation rule."
+        }
+      ]
+    },
+    {
+      "skill": "setup-matt-pocock-skills",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/setup-matt-pocock-skills",
+      "files": {
+        "SKILL.md": "b01e05bfe8c323171275c6ceec78b12f1bd4c62dfd26c2cfe8be806d3883f1ed",
+        "domain.md": "593a7042218689f1d24df89df14eaf0a20e19e0d0a7d479a01947ac78f0784b9",
+        "issue-tracker-github.md": "6fdb3e9b00b7b0b115ecac3b1c00e3790f637f190abf598815368722c0a94692",
+        "issue-tracker-gitlab.md": "947602d33a80f98f939fb990995b8f95a3459b114b919c4221d08bd75d7cffe0",
+        "issue-tracker-local.md": "7dcda20a2eb4bdc89b95d1143423c0691309921cadae3132e6424f371030506e",
+        "triage-labels.md": "ae512af838c78b8750471c42cd2b20fa32319553e61d84c9a23d171b40ce14aa"
+      },
+      "omitted": [
+        {
+          "file": "agents/openai.yaml",
+          "reason": "Display settings for one other agent. An Infinitary runbook holds no .yaml file, and the SKILL.md frontmatter carries the same invocation rule."
+        }
+      ]
+    },
+    {
+      "skill": "tdd",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/tdd",
+      "files": {
+        "SKILL.md": "5505d25bbaa8fc14a79e4d20163936958992a2995b7f1dd1d6197edc9ed722e0",
+        "mocking.md": "3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef",
+        "tests.md": "859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a"
+      },
+      "omitted": [
+        {
+          "file": "agents/openai.yaml",
+          "reason": "Display settings for one other agent. An Infinitary runbook holds no .yaml file, and the SKILL.md frontmatter carries the same invocation rule."
+        }
+      ]
+    },
+    {
+      "skill": "to-spec",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/to-spec",
+      "files": {
+        "SKILL.md": "43ad9cf318e5e7d3d1fa360253a37021796dc87a0c2e595ad262661a10f85088"
+      },
+      "omitted": [
+        {
+          "file": "agents/openai.yaml",
+          "reason": "Display settings for one other agent. An Infinitary runbook holds no .yaml file, and the SKILL.md frontmatter carries the same invocation rule."
+        }
+      ]
+    },
+    {
+      "skill": "to-tickets",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/to-tickets",
+      "files": {
+        "SKILL.md": "56ec23c5b2782785d4e65bff9e315b6d3aeb4ef977c174a219e99489fada1995"
+      },
+      "omitted": [
+        {
+          "file": "agents/openai.yaml",
+          "reason": "Display settings for one other agent. An Infinitary runbook holds no .yaml file, and the SKILL.md frontmatter carries the same invocation rule."
+        }
+      ]
+    },
+    {
+      "skill": "triage",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/triage",
+      "files": {
+        "AGENT-BRIEF.md": "7f5f87fed3033df1b06e083c480f3e847b1fbb0647746b8a4c6a50f9f26ef44f",
+        "OUT-OF-SCOPE.md": "1fbf9b432130c6380aa65813b55553cfda150309b27c595e183f8e335b8a190d",
+        "SKILL.md": "917b0baf74be583e74f110857ed45df2766617f75c00baf61fd136d7af515edf"
+      },
+      "omitted": [
+        {
+          "file": "agents/openai.yaml",
+          "reason": "Display settings for one other agent. An Infinitary runbook holds no .yaml file, and the SKILL.md frontmatter carries the same invocation rule."
+        }
+      ]
+    },
+    {
+      "skill": "wayfinder",
+      "source": "mattpocock-skills",
+      "path": "skills/engineering/wayfinder",
+      "files": {
+        "SKILL.md": "0c9fa96791aebf3b7d654cf35c6aadde97d81f57c17b07d13b27c14d9c46561f"
+      },
+      "omitted": [
+        {
+          "file": "agents/openai.yaml",
+          "reason": "Display settings for one other agent. An Infinitary runbook holds no .yaml file, and the SKILL.md frontmatter carries the same invocation rule."
+        }
+      ]
+    },
+    {
+      "skill": "writing-for-agents",
+      "source": "mattpocock-skills",
+      "path": "skills/productivity/writing-for-agents",
+      "files": {
+        "SKILL-MECHANICS.md": "c768e6307c7c10728c401c213f2c4ba71c542127eeb7ad2956aabd15a0fa0059",
+        "SKILL.md": "551adca942227b44192edba88acd4e8db911f0121ce58ad16944ccf6a896a74a"
+      },
+      "omitted": [
+        {
+          "file": "agents/openai.yaml",
+          "reason": "Display settings for one other agent. An Infinitary runbook holds no .yaml file, and the SKILL.md frontmatter carries the same invocation rule."
+        }
+      ],
+      "addedBecause": "The retro skill calls it."
+    }
+  ],
+  "own": [
+    "onboard",
+    "setup-repository",
+    "write-brief",
+    "design-direction",
+    "write-system-docs",
+    "setup-pipeline",
+    "ship",
+    "handle-change"
+  ]
+}
