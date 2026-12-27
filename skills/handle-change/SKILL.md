@@ -69,5 +69,5 @@ Close the change issue with a comment that lists each updated document and ticke
 
 ## Done when
 
-- The change issue is closed with a comment that links every item that changed, or it carries the label of the answer from step 4.
+- The change issue is closed, by step 6 or by the answer "Do not do it" of step 4, or it is open under the label that step 2 or step 4 put in place of `change`.
 - For a change that was applied: the fresh reader found no text that describes the old state, and every new or edited ticket is on the board with its phase.

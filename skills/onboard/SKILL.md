@@ -81,4 +81,4 @@ This is advice from December 2026, and the builder's own choice stands. Check it
 - Recommend an answer with every question, worded so that "yes" accepts it. A builder who does not know the field can then move with one word.
 - Use the project's own words from `GLOSSARY.md`, and explain a technical term in one clause the first time you use it.
 - Before a long run, say in a sentence what you are about to do. After it, say what exists now and where to see it on GitHub.
-- When two documents disagree, such as the brief and a ticket, say so to the builder before you go on. The `handle-change` skill settles which one holds.
+- When two documents disagree, such as the brief and the spec, say so to the builder before you go on. The `handle-change` skill settles which one holds.
