@@ -118,7 +118,7 @@ In the workflow above, change three things. Give the job `permissions: contents:
           fi
           touch "$site/.nojekyll"
           git -C "$site" add --all
-          git -C "$site" commit --allow-empty -m "deploy ${{ github.sha }} to $TARGET"
+          git -C "$site" commit --allow-empty -m "deploy $(git rev-parse HEAD) to $TARGET"
           git -C "$site" push origin gh-pages
 ```
 

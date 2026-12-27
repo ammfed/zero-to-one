@@ -15,6 +15,12 @@ The workflow has eight phases: Set up, Research, Prototype, Plan, Build, Test, S
 
 Some skills in this set are marked for a person to type as a command, and the phase files mark them "type it". No person types commands in a crew session. Where a phase file says that the builder types a command, the crewmate opens that skill and follows it.
 
+## Steps on GitHub's website, and secrets
+
+Some steps have no command, and the skills say that the builder does them in the browser: access to a private board, the board's own workflows, and a view that the interface refused. The crewmate does these steps in the task's own browser. The person's part there is the sign-in when GitHub asks for it.
+
+The `setup-pipeline` skill asks the builder to paste each deploy secret at a `gh secret set` prompt. In a crew session, ask for the secret through the app's Secrets request. The person enters the value on its card, and the value stays out of the session.
+
 ## What goes to the person
 
 The person is the builder, and often the stakeholder too. The skills ask the builder questions with a recommended answer. Put each such question on a card with that recommendation. The decisions below are the person's own, because they are agreements, costs and public acts made in the person's name:
@@ -22,7 +28,7 @@ The person is the builder, and often the stakeholder too. The skills ask the bui
 - Accepting the brief, and accepting the product in the Test phase.
 - The choice among the design variants, the notes on them, and the scores.
 - Making a repository public, moving to a paid GitHub plan, or inviting people to the repository and the board.
-- The version number, and the approval of a production deploy.
+- The version number, and the approval of a production deploy. The person gives the yes on a card, and the crewmate presses the approval in the task's browser.
 - Typing the value of a secret.
 
 ## Changes

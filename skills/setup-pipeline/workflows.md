@@ -4,6 +4,8 @@ The files below are templates in Markdown. Write each one to the path in its hea
 
 Workflows get the least permission that works. `permissions: contents: read` at the top is the default for every job, and a job that needs more asks for it by name.
 
+A `run:` script takes a value from GitHub through an environment variable, as the templates do, and holds no `${{ ... }}` expression. GitHub pastes an expression into the script as text, so a tag or branch name that holds shell characters would run as a command.
+
 ## `.github/workflows/ci.yml`
 
 The job name `check` is the name that the ruleset requires, so keep it.
@@ -101,9 +103,11 @@ jobs:
       - uses: actions/checkout@v6
       # <Set up the stack, install and build, as in ci.yml.>
       - name: Package the build
-        run: tar -czf "${{ github.event.repository.name }}-${{ github.event.release.tag_name }}.tar.gz" -C <build folder> .
+        run: tar -czf "${GITHUB_REPOSITORY#*/}-$TAG.tar.gz" -C <build folder> .
+        env:
+          TAG: ${{ github.event.release.tag_name }}
       - name: List the software components
-        run: gh api "repos/${{ github.repository }}/dependency-graph/sbom" --jq .sbom > sbom.spdx.json
+        run: gh api "repos/$GITHUB_REPOSITORY/dependency-graph/sbom" --jq .sbom > sbom.spdx.json
         env:
           GH_TOKEN: ${{ github.token }}
       - name: Sign the build record
@@ -111,8 +115,9 @@ jobs:
         with:
           subject-path: "*.tar.gz"
       - name: Attach to the release
-        run: gh release upload "${{ github.event.release.tag_name }}" *.tar.gz sbom.spdx.json --clobber
+        run: gh release upload "$TAG" *.tar.gz sbom.spdx.json --clobber
         env:
+          TAG: ${{ github.event.release.tag_name }}
           GH_TOKEN: ${{ github.token }}
 ```
 

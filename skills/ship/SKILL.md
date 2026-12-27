@@ -16,8 +16,10 @@ The builder decides two things here, the version number and the approval of the 
 Read the facts, and stop with a clear report if one fails:
 
 - The newest acceptance issue is closed with the stakeholder's yes: `gh issue list --label acceptance --state closed --limit 1`. Its first line names the accepted commit.
-- The main branch holds nothing after the accepted commit: `git fetch origin && git log <accepted commit>..origin/main --oneline` prints nothing. Work that merged after the yes was not accepted, so it goes back to the Test phase.
-- The newest `ci.yml` run and the newest `deploy.yml` run on the main branch passed for that commit: `gh run list --branch main --commit <accepted commit> --json workflowName,conclusion`.
+- The main branch holds the accepted work and nothing else: `git fetch origin && git log <accepted commit>..origin/main --oneline` prints nothing, or the one line `chore: release vX.Y.Z` of step 3. Other work that merged after the yes was not accepted, so it goes back to the Test phase.
+- The newest `ci.yml` run and the newest `deploy.yml` run passed for the head of the main branch: `gh run list --branch main --commit "$(git rev-parse origin/main)" --json workflowName,conclusion`.
+
+An earlier session may have started this release. When the `chore: release vX.Y.Z` commit is already on the main branch, steps 2 and 3 are done: take the version from `CHANGELOG.md` and continue at step 4. When `gh release view vX.Y.Z` already shows the release, continue at step 5. A second run of a finished step would add a second changelog entry.
 - No issue with the label `bug` is open, or the acceptance issue says that the stakeholder ships with it.
 
 ## 2. Choose the version number
@@ -40,7 +42,7 @@ Put the changelog on the main branch through a pull request titled `chore: relea
 
 Read `## zero-to-one` in `AGENTS.md` first. When it records that production has no approval step, the release command itself puts the version live. Then say so to the builder and wait for the yes before you run it.
 
-The pull request of step 3 put one commit after the accepted commit. Check that it is the only one, and release the head of the main branch:
+The pull request of step 3 put one commit after the accepted commit. Check that it is the only one, as step 1 allows, and release the head of the main branch:
 
 ```bash
 git fetch origin && git log <accepted commit>..origin/main --oneline   # one line: chore: release vX.Y.Z

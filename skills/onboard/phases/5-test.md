@@ -18,7 +18,7 @@ A defect goes back to Build: reproduce it with the `diagnosing-bugs` skill, and 
 ## Done when
 
 - The acceptance issue is closed, and its last comment is the stakeholder's yes.
-- Its `Accepted commit` is the head of the main branch.
+- No commit follows its `Accepted commit` on the main branch except the one `chore: release vX.Y.Z` commit of the `ship` skill.
 - No issue with the label `bug` is open, or the acceptance issue says that the stakeholder ships with it.
 
 Then go to [Ship](6-ship.md).
