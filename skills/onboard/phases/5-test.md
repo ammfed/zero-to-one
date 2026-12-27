@@ -13,7 +13,7 @@ Each numbered step starts in a clean session, as the Sessions table of the `onbo
 3. **Baseline review.** Go through the list "Manual checks before a release" in `docs/security.md`. It holds the security and accessibility points that no tool can judge.
 4. **Acceptance.** Create an issue with the label `acceptance`. Its first line is `Accepted commit: <the commit that staging runs>`, from `git rev-parse origin/main`. Copy each "Done means" line of the brief into a checklist, and link the evidence beside each line. Show the product to the stakeholder on staging. The stakeholder's yes, written as a comment, closes the issue. The Work section of `AGENTS.md` says how a stakeholder with no GitHub account gives it.
 
-A ticket with the label `bug` goes the way of the defect row in the `handle-change` skill. A fix that merges after the yes changes what was accepted, so update the `Accepted commit` line and ask the stakeholder again. If the product matches the spec but the spec was wrong, or the stakeholder asks for something new, use the `handle-change` skill from its first step.
+A ticket with the label `bug` goes the way of the defect row in the `handle-change` skill. A fix that merges after the yes changes what was accepted, so reopen the acceptance issue, update its `Accepted commit` line and ask the stakeholder again. If the product matches the spec but the spec was wrong, or the stakeholder asks for something new, use the `handle-change` skill from its first step.
 
 ## Done when
 

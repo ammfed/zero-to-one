@@ -15,6 +15,6 @@ Steps 1 and 2 share one session, as the Sessions table of the `onboard` skill sa
 
 ## Done when
 
-The sign of this phase holds. The phase table of the `onboard` skill states it. `gh issue list --label wayfinder:map --state all` shows the map that the `Map:` line links.
+The sign of this phase holds. The phase table of the `onboard` skill states it. When the `Map:` line links a map, `gh issue list --label wayfinder:map --state all` shows it.
 
 Then go to [Prototype](2-prototype.md). With no map and no screen, go to [Plan](3-plan.md).

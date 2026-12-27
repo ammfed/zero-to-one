@@ -20,7 +20,7 @@ Read the repository and the issue tracker yourself. The project is in the first 
 | 2 Prototype | The map has no open ticket. `docs/design.md` is on the main branch, or the brief says the product has no screen. |
 | 3 Plan | A spec issue (label `spec`, open or closed) has tickets as sub-issues. `docs/architecture.md` and `docs/security.md` are on the main branch. |
 | 4 Build | Every ticket of the spec is closed, and a `verify-<app>` skill exists in the project. |
-| 5 Test | The newest acceptance issue (label `acceptance`) is closed. Until a release tag contains its `Accepted commit`, no commit follows that commit on the main branch except the one `chore: release vX.Y.Z` commit of the `ship` skill. |
+| 5 Test | The newest acceptance issue (label `acceptance`) is closed, and it closed after the last ticket of the spec closed. Until a release tag contains its `Accepted commit`, no commit follows that commit on the main branch except the one `chore: release vX.Y.Z` commit of the `ship` skill. |
 | 6 Ship | A release tag contains that accepted commit: `git tag --contains <commit>`. |
 | 7 Improve | This phase has no sign. Its phase file says when it ends. |
 

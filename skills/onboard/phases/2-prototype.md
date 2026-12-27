@@ -16,6 +16,6 @@
 
 ## Done when
 
-The sign of this phase holds. The phase table of the `onboard` skill states it. `gh issue view <map> --json subIssuesSummary` reads its first fact.
+The sign of this phase holds. The phase table of the `onboard` skill states it. When the brief links a map, `gh issue view <map> --json subIssuesSummary` reads its first fact.
 
 Then go to [Plan](3-plan.md).
